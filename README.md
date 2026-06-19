@@ -1,22 +1,19 @@
-# Esbegri Async Scraper & Data Pipeline
+# High-Performance Web Scraper (Rust)
 
-A high-performance, asynchronous web scraper and data processing pipeline built with Rust. This tool concurrently fetches data from target structures using an event-driven channel architecture and safely persists the records into a SQLite database.
+A fast, concurrent web scraping tool built for extracting and processing large-scale web data efficiently.
 
-## Architecture & Features
+## 📌 What It Does (Business Value)
+When dealing with large amounts of web data, speed and reliability are critical. This tool automates the data collection process, handling multiple requests simultaneously without bottlenecking your system. It is designed to be resilient against unstable connections and delivers clean, structured data ready for analysis.
+*   **Fast Extraction:** Significantly reduces data gathering time.
+*   **Reliable:** Built-in error handling for interrupted connections.
+*   **Automation-Ready:** Easily integrates into broader data pipelines.
 
-- **Concurrent Scraping:** Utilizes `tokio::spawn` to dispatch asynchronous tasks for multiple URLs simultaneously, optimizing network I/O boundaries.
-- **Thread-Safe Pipeline:** Implements a Multi-Producer, Single-Consumer (`tokio::sync::mpsc`) channel to stream crawled items safely across threads without state mutation conflicts.
-- **Persistent Storage:** Leverages `rusqlite` on the main consumer thread to bundle records efficiently into an embedded SQLite instance (`products.db`).
-- **Memory Optimization:** Isolates non-`Send` DOM reference Lifetimes (`scraper::ElementRef`) inside dedicated inner scopes to satisfy strict thread-safety boundaries.
+## ⚙️ Under the Hood (Technical Architecture)
+Developed in Rust to guarantee memory safety and high performance.
+*   **Concurrency:** Utilizes an async pipeline for non-blocking I/O operations.
+*   **Efficiency:** Minimal CPU and memory footprint even during high-throughput tasks.
+*   **Robustness:** Strict type safety and memory management prevent runtime crashes and memory leaks.
 
-## Prerequisites
-
-- Rust (Stable Channel - 2021/2024 Edition)
-- Cargo Package Manager
-
-## Installation & Run
-
-1. Clone the repository:
+## 🚀 Quick Start
 ```bash
-git clone [https://github.com/Esbegri/esbegri_scraper.git](https://github.com/Esbegri/esbegri_scraper.git)
-cd esbegri_scraper
+cargo run --release
